@@ -3,6 +3,7 @@
 */
 
 import React, { useState } from 'react'
+import actions from '../config.json'
 
 /**
  * Auth Component - Handles user signup and login
@@ -95,7 +96,7 @@ const Auth = ({ onLoginSuccess }) => {
 
     try {
       // Call saveUser action to store user in Adobe I/O State
-      const actionUrl = '/api/v1/web/my-capstone-app/saveUser'
+      const actionUrl = actions.saveUser
       
       const response = await fetch(actionUrl, {
         method: 'POST',
@@ -161,7 +162,7 @@ const Auth = ({ onLoginSuccess }) => {
 
     try {
       // Call login action with credentials for backend validation
-      const actionUrl = '/api/v1/web/my-capstone-app/login'
+      const actionUrl = actions.login
       
       const response = await fetch(actionUrl, {
         method: 'POST',
@@ -251,7 +252,7 @@ const Auth = ({ onLoginSuccess }) => {
     // Call backend action for username validation
     setIsValidatingUsername(true)
     try {
-      const actionUrl = `/api/v1/web/my-capstone-app/validateUsername?username=${encodeURIComponent(username)}`
+      const actionUrl = `${actions.validateUsername}?username=${encodeURIComponent(username)}`
       
       const response = await fetch(actionUrl, {
         method: 'GET',

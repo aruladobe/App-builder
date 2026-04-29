@@ -69,19 +69,27 @@ async function main(params) {
     const state = await stateLib.init()
     logger.info('State library initialized successfully')
 
-    // Transform email to valid key format (state lib doesn't allow @ and some other chars)
-    // Replace @ with _at_ and . with _dot_
-    const stateKey = email.replace(/@/g, '_at_').replace(/\./g, '_dot_')
-
-    // Retrieve user from state storage
-    logger.info('Retrieving user from state with key:', stateKey)
-    let userStateData
+    // Get users array from state
+    const usersKey = 'users'
+    let users = []
     
     try {
-      userStateData = await state.get(stateKey)
+      const usersData = await state.get(usersKey)
+      if (usersData && usersData.value) {
+        users = JSON.parse(usersData.value)
+        logger.info(`Found ${users.length} users in state`)
+      } else {
+        logger.warn('No users found in state')
+        return {
+          statusCode: 401,
+          body: {
+            error: 'Unauthorized',
+            message: 'Invalid email or password'
+          }
+        }
+      }
     } catch (error) {
-      logger.error('Error retrieving user from state:', error)
-      // Return generic error message for security (don't reveal if user exists)
+      logger.error('Error retrieving users from state:', error)
       return {
         statusCode: 401,
         body: {
@@ -91,10 +99,11 @@ async function main(params) {
       }
     }
 
-    // Check if user exists
-    if (!userStateData || !userStateData.value) {
+    // Find user by email
+    const userData = users.find(u => u.email.toLowerCase() === email.toLowerCase())
+    
+    if (!userData) {
       logger.warn('User not found:', email)
-      // Return generic error message for security (don't reveal if user exists)
       return {
         statusCode: 401,
         body: {
@@ -104,8 +113,6 @@ async function main(params) {
       }
     }
 
-    // Extract and parse user data (stored as JSON string)
-    const userData = JSON.parse(userStateData.value)
     logger.info('User retrieved successfully')
 
     // Validate password (backend validation)

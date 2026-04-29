@@ -58,34 +58,29 @@ async function main(params) {
     const state = await stateLib.init()
     logger.info('State library initialized successfully')
 
-    // Get all keys from state storage
-    logger.info('Fetching all user keys from state storage')
-    const keys = await state.list()
+    // Get users array from state
+    const usersKey = 'users'
+    let users = []
     
-    // Check if username exists in any stored user
-    let usernameExists = false
-    
-    if (keys && keys.keys && keys.keys.length > 0) {
-      // Iterate through all stored users to check username
-      for (const key of keys.keys) {
-        try {
-          const result = await state.get(key)
-          if (result && result.value) {
-            const userData = JSON.parse(result.value)
-            
-            // Case-insensitive username comparison
-            if (userData.username && userData.username.toLowerCase() === username.toLowerCase()) {
-              usernameExists = true
-              logger.info('Username already exists:', username)
-              break
-            }
-          }
-        } catch (error) {
-          // Skip invalid entries
-          logger.debug('Error parsing user data for key:', key, error.message)
-          continue
-        }
+    try {
+      const usersData = await state.get(usersKey)
+      if (usersData && usersData.value) {
+        users = JSON.parse(usersData.value)
+        logger.info(`Found ${users.length} users in state`)
+      } else {
+        logger.info('No users found in state')
       }
+    } catch (error) {
+      logger.info('No users array found in state')
+    }
+    
+    // Check if username exists in the users array (case-insensitive)
+    const usernameExists = users.some(user => 
+      user.username && user.username.toLowerCase() === username.toLowerCase()
+    )
+    
+    if (usernameExists) {
+      logger.info('Username already exists:', username)
     }
 
     const isAvailable = !usernameExists

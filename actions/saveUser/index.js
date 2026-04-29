@@ -78,26 +78,33 @@ async function main(params) {
     const state = await stateLib.init()
     logger.info('State library initialized successfully')
 
-    // Transform email to valid key format (state lib doesn't allow @ and some other chars)
-    // Replace @ with _at_ and . with _dot_
-    const stateKey = email.replace(/@/g, '_at_').replace(/\./g, '_dot_')
-
-    // Check if user already exists
+    // Get existing users array from state
+    const usersKey = 'users'
+    let users = []
+    
     try {
-      const existingUser = await state.get(stateKey)
-      if (existingUser && existingUser.value) {
-        logger.warn('User already exists:', email)
-        return {
-          statusCode: 409,
-          body: {
-            error: 'Conflict',
-            message: 'User already exists. Please login.'
-          }
-        }
+      const usersData = await state.get(usersKey)
+      if (usersData && usersData.value) {
+        users = JSON.parse(usersData.value)
+        logger.info(`Found ${users.length} existing users`)
+      } else {
+        logger.info('No existing users found, creating new users array')
       }
     } catch (error) {
-      // User doesn't exist, which is what we want for signup
-      logger.info('User does not exist, proceeding with signup')
+      logger.info('No existing users array, will create new one')
+    }
+
+    // Check if user already exists
+    const existingUser = users.find(u => u.email.toLowerCase() === email.toLowerCase())
+    if (existingUser) {
+      logger.warn('User already exists:', email)
+      return {
+        statusCode: 409,
+        body: {
+          error: 'Conflict',
+          message: 'User already exists. Please login.'
+        }
+      }
     }
 
     // Create user object
@@ -112,11 +119,14 @@ async function main(params) {
       updatedAt: new Date().toISOString()
     }
 
-    // Store user in state using transformed email as key
-    // State library requires value to be a string, so stringify the object
+    // Add new user to the array
+    users.push(userData)
+
+    // Store updated users array in state
+    // State library requires value to be a string, so stringify the array
     // TTL set to maximum 365 days (31536000 seconds)
-    logger.info('Storing user in state with key:', stateKey)
-    await state.put(stateKey, JSON.stringify(userData), { ttl: 31536000 })
+    logger.info('Storing users array in state')
+    await state.put(usersKey, JSON.stringify(users), { ttl: 31536000 })
     logger.info('User stored successfully')
 
     // Return success response (don't return password in response)
