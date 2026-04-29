@@ -19,16 +19,6 @@ function SideBar ({ user }) {
                     <span className="nav-text">Home</span>
                 </NavLink>
             </li>
-            <li className="SideNav-item">
-                <NavLink
-                    className={({ isActive }) => `SideNav-itemLink ${isActive ? 'is-selected' : ''}`}
-                    aria-current="page"
-                    to="/actions"
-                >
-                    <span className="nav-icon">⚡</span>
-                    <span className="nav-text">Your App Actions</span>
-                </NavLink>
-            </li>
             {user && user.isAdmin && (
                 <li className="SideNav-item">
                     <NavLink
@@ -47,8 +37,8 @@ function SideBar ({ user }) {
                     aria-current="page"
                     to="/about"
                 >
-                    <span className="nav-icon">ℹ️</span>
-                    <span className="nav-text">About App Builder</span>
+                    <span className="nav-icon">📋</span>
+                    <span className="nav-text">About Capstone</span>
                 </NavLink>
             </li>
         </ul>
