@@ -24,11 +24,39 @@ export const About = () => (
       <ul style={{ lineHeight: '1.8', paddingLeft: '20px' }}>
         <li><strong>User Authentication:</strong> Secure signup and login with session management</li>
         <li><strong>User Management:</strong> Admin-level user control and role management</li>
+        <li><strong>Adobe I/O Events Integration:</strong> Real-time event publishing with CloudEvents standard</li>
+        <li><strong>Event Playground:</strong> Interactive testing environment for role change events</li>
         <li><strong>Modern UI/UX:</strong> Responsive design with React Spectrum components</li>
         <li><strong>Adobe I/O Runtime:</strong> Serverless backend actions for business logic</li>
+        <li><strong>Adobe I/O State:</strong> Persistent storage with 30-day event audit trail</li>
         <li><strong>Session Persistence:</strong> localStorage integration for seamless user experience</li>
         <li><strong>Role-Based Access:</strong> Admin and user role differentiation</li>
       </ul>
+    </Content>
+
+    <Divider size="M" marginBottom="size-300" />
+
+    {/* Event System Section */}
+    <Heading level={2} marginTop="size-400" marginBottom="size-200">🎮 Adobe I/O Events Integration</Heading>
+    <Content marginBottom="size-400">
+      <Text marginBottom="size-200">
+        This application features a comprehensive event-driven architecture using Adobe I/O Events:
+      </Text>
+      <ul style={{ lineHeight: '1.8', paddingLeft: '20px' }}>
+        <li><strong>Event Playground:</strong> Interactive UI to test and demonstrate user role change events</li>
+        <li><strong>CloudEvents Standard:</strong> Industry-standard event format for interoperability</li>
+        <li><strong>Real-Time Publishing:</strong> Events published instantly using @adobe/aio-lib-events SDK</li>
+        <li><strong>Smart Detection:</strong> Only emits events when role actually changes (no duplicates)</li>
+        <li><strong>Audit Trail:</strong> All events stored in Adobe I/O State for 30-day retention</li>
+        <li><strong>Event Type:</strong> <code>com.adobe.appbuilder.user.role.changed</code></li>
+        <li><strong>Webhook Support:</strong> Events can be consumed by external systems via webhooks</li>
+        <li><strong>Visual Feedback:</strong> Color-coded event log with real-time status updates</li>
+      </ul>
+      <Text marginTop="size-200">
+        <strong>Access the Event Playground:</strong> Admin users can access the "🎮 App Builder Event" 
+        menu to test role change events and view real-time event logs with detailed information about 
+        each event including timestamps, role transitions, and trigger status.
+      </Text>
     </Content>
 
     <Divider size="M" marginBottom="size-300" />
@@ -40,6 +68,8 @@ export const About = () => (
         <li><strong>Frontend Framework:</strong> React with functional components and hooks</li>
         <li><strong>UI Library:</strong> Adobe React Spectrum</li>
         <li><strong>Backend:</strong> Adobe I/O Runtime Actions (Node.js serverless)</li>
+        <li><strong>Event System:</strong> Adobe I/O Events with CloudEvents SDK</li>
+        <li><strong>State Management:</strong> Adobe I/O State for persistent storage</li>
         <li><strong>Storage:</strong> localStorage for client-side persistence</li>
         <li><strong>Routing:</strong> React Router for single-page navigation</li>
         <li><strong>Build System:</strong> Adobe App Builder CLI and Webpack</li>

@@ -91,3 +91,28 @@ application:
             annotations:
               require-adobe-auth: false
               final: true
+          publishUserRoleChange:
+            function: actions/publishUserRoleChange/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              apiKey: $SERVICE_API_KEY
+              AIO_runtime_auth: $AIO_runtime_auth
+              AIO_runtime_namespace: $AIO_runtime_namespace
+            annotations:
+              require-adobe-auth: false
+              final: true
+          updateUserRole:
+            function: actions/updateUserRole/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+              apiKey: $SERVICE_API_KEY
+              AIO_runtime_auth: $AIO_runtime_auth
+              AIO_runtime_namespace: $AIO_runtime_namespace
+              AIO_runtime_apihost: $AIO_runtime_apihost
+            annotations:
+              require-adobe-auth: false
+              final: true

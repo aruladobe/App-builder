@@ -10,6 +10,7 @@ import { Home } from './Home'
 import { About } from './About'
 import ActionsForm from './ActionsForm'
 import UserManagement from './UserManagement'
+import RoleChangeEventPlayground from './RoleChangeEventPlayground'
 import SideBar from './SideBar'
 import '../styles.css'
 
@@ -118,6 +119,7 @@ function App (props) {
                 <Route path="/" element={<Home user={user} onLogout={handleLogout} />} />
                 <Route path="/actions" element={<ActionsForm runtime={props.runtime} ims={props.ims} />} />
                 <Route path="/user-management" element={<UserManagement currentUser={user} />} />
+                <Route path="/event-playground" element={<RoleChangeEventPlayground />} />
                 <Route path="/about" element={<About />} />
               </Routes>
             </main>

@@ -812,3 +812,398 @@ body {
     padding: 12px 8px;
   }
 }
+
+/* ==================== ROLE CHANGE EVENT PLAYGROUND ==================== */
+.RoleChangeEventPlayground {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.RoleChangeEventPlayground h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.RoleChangeEventPlayground .subtitle {
+  font-size: 18px;
+  color: #718096;
+  margin-bottom: 32px;
+}
+
+.playground-container {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.control-panel {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+}
+
+.control-panel h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #2d3748;
+  background-color: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: #1473e6;
+  box-shadow: 0 0 0 3px rgba(20, 115, 230, 0.1);
+}
+
+.user-info-card {
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+  border: 1px solid #e2e8f0;
+}
+
+.user-info-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #718096;
+}
+
+.info-row .value {
+  font-size: 14px;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.role-badge.admin {
+  background-color: #fef5e7;
+  color: #d97706;
+  border: 1px solid #fbbf24;
+}
+
+.role-badge.user {
+  background-color: #e6f2ff;
+  color: #1473e6;
+  border: 1px solid #90cdf4;
+}
+
+.emit-button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.emit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.emit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.emit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.message-box {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-top: 16px;
+  animation: slideIn 0.3s ease;
+}
+
+.message-box.success {
+  background-color: #f0fff4;
+  color: #2f855a;
+  border: 1px solid #9ae6b4;
+}
+
+.message-box.error {
+  background-color: #fff5f5;
+  color: #c53030;
+  border: 1px solid #feb2b2;
+}
+
+.message-box.info {
+  background-color: #ebf8ff;
+  color: #2c5282;
+  border: 1px solid #90cdf4;
+}
+
+.event-log {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.log-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0;
+}
+
+.empty-log {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a0aec0;
+  font-size: 15px;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.log-entries {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 600px;
+}
+
+.log-entry {
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-left: 4px solid #cbd5e0;
+  transition: all 0.2s ease;
+  animation: slideIn 0.3s ease;
+}
+
+.log-entry:hover {
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.log-entry.changed {
+  border-left-color: #48bb78;
+  background: #f0fff4;
+}
+
+.log-entry.unchanged {
+  border-left-color: #90cdf4;
+  background: #ebf8ff;
+}
+
+.log-timestamp {
+  font-size: 12px;
+  color: #718096;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.log-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.log-user {
+  font-size: 14px;
+  color: #2d3748;
+}
+
+.log-change {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.role-label {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.role-label.old-role {
+  background-color: #e2e8f0;
+  color: #4a5568;
+}
+
+.role-label.new-role {
+  background-color: #c6f6d5;
+  color: #2f855a;
+}
+
+.arrow {
+  color: #718096;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.log-status {
+  margin-top: 4px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.success {
+  background-color: #c6f6d5;
+  color: #2f855a;
+}
+
+.status-badge.info {
+  background-color: #bee3f8;
+  color: #2c5282;
+}
+
+.log-message {
+  font-size: 13px;
+  color: #4a5568;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+.info-section {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 32px;
+}
+
+.info-section h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 16px;
+}
+
+.info-content {
+  font-size: 15px;
+  color: #4a5568;
+  line-height: 1.7;
+}
+
+.info-content p {
+  margin-bottom: 16px;
+}
+
+.info-content ul {
+  margin: 16px 0;
+  padding-left: 24px;
+}
+
+.info-content li {
+  margin-bottom: 8px;
+}
+
+.info-content code {
+  background-color: #f7fafc;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #e53e3e;
+  border: 1px solid #e2e8f0;
+}
+
+.info-content strong {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .playground-container {
+    grid-template-columns: 1fr;
+  }
+
+  .event-log {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .RoleChangeEventPlayground h1 {
+    font-size: 28px;
+  }
+
+  .RoleChangeEventPlayground .subtitle {
+    font-size: 16px;
+  }
+
+  .control-panel,
+  .event-log,
+  .info-section {
+    padding: 20px;
+  }
+}
